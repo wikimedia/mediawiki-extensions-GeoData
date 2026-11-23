@@ -3,6 +3,7 @@
 namespace GeoData;
 
 use JsonSerializable;
+use stdClass;
 
 /**
  * Class representing coordinates
@@ -23,53 +24,49 @@ class Coord implements JsonSerializable {
 		'region' => 'gt_region',
 	];
 
-	/** @var float Latitude of the point in degrees */
-	public $lat;
-
-	/** @var float Longitude of the point in degrees */
-	public $lon;
-
-	/** @var int Tag id, needed for selective replacement and paging */
-	public $id;
+	/** Tag id, needed for selective replacement and paging */
+	public int $id = 0;
 
 	/** Name of planet or other astronomic body on which the coordinates reside */
 	public string $globe;
 
-	/** @var bool Whether this coordinate is primary
+	/** Whether this coordinate is primary
 	 * (defines the principal location of article subject) or secondary (just mentioned in text)
 	 */
-	public $primary = false;
+	public bool $primary = false;
 
 	/** @var int|null Approximate viewing radius in meters, gives an idea how large the object is */
 	public $dim;
 
-	/** @var string|null Type of the point */
-	public $type;
+	/** Type of the point */
+	public ?string $type = null;
 
-	/** @var string|null Point name on the map */
-	public $name;
+	/** Point name on the map */
+	public ?string $name = null;
 
-	/** @var string|null Two character ISO 3166-1 alpha-2 country code */
-	public $country;
+	/** Two character ISO 3166-1 alpha-2 country code */
+	public ?string $country = null;
 
-	/** @var string|null Second part of ISO 3166-2 region code, up to 3 alphanumeric chars */
-	public $region;
+	/** Second part of ISO 3166-2 region code, up to 3 alphanumeric chars */
+	public ?string $region = null;
 
-	/** @var int */
-	public $pageId;
+	public int $pageId;
 
-	/** @var float Distance in meters */
-	public $distance;
+	/** Distance in meters */
+	public float $distance;
 
 	/**
-	 * @param float $lat
-	 * @param float $lon
+	 * @param float $lat Latitude of the point in degrees
+	 * @param float $lon Longitude of the point in degrees
 	 * @param Globe|string $globe
 	 * @param array<string,mixed> $extraFields
 	 */
-	public function __construct( $lat, $lon, $globe = Globe::EARTH, $extraFields = [] ) {
-		$this->lat = (float)$lat;
-		$this->lon = (float)$lon;
+	public function __construct(
+		public float $lat,
+		public float $lon,
+		$globe = Globe::EARTH,
+		array $extraFields = [],
+	) {
 		$this->globe = $globe instanceof Globe ? $globe->getName() : $globe;
 
 		foreach ( $extraFields as $key => $value ) {
@@ -81,11 +78,8 @@ class Coord implements JsonSerializable {
 
 	/**
 	 * Constructs a Coord object from a database row
-	 *
-	 * @param \stdClass $row
-	 * @return self
 	 */
-	public static function newFromRow( $row ): self {
+	public static function newFromRow( stdClass $row ): self {
 		$c = new self(
 			(float)$row->gt_lat,
 			(float)$row->gt_lon,
@@ -127,8 +121,8 @@ class Coord implements JsonSerializable {
 	 */
 	public function equalsTo( $other, $precision = 6 ): bool {
 		return $other !== null
-			&& round( $this->lat, $precision ) == round( $other->lat, $precision )
-			&& round( $this->lon, $precision ) == round( $other->lon, $precision )
+			&& round( $this->lat, $precision ) === round( $other->lat, $precision )
+			&& round( $this->lon, $precision ) === round( $other->lon, $precision )
 			&& $this->sameGlobe( $other );
 	}
 
@@ -141,7 +135,7 @@ class Coord implements JsonSerializable {
 	 */
 	public function fullyEqualsTo( $coord, $precision = 6 ): bool {
 		return $this->equalsTo( $coord, $precision )
-			&& $this->primary == $coord->primary
+			&& $this->primary === $coord->primary
 			&& $this->dim === $coord->dim
 			&& $this->type === $coord->type
 			&& $this->name === $coord->name

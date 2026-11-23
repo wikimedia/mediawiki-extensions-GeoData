@@ -17,11 +17,6 @@ class GeoRadiusFunctionScoreBuilder extends FunctionScoreBuilder {
 	 * Default feature weight
 	 */
 	private const DEFAULT_WEIGHT = 2;
-	private Coord $coord;
-	/**
-	 * @var int
-	 */
-	private $radius;
 
 	/**
 	 * @param SearchConfig $config
@@ -29,14 +24,17 @@ class GeoRadiusFunctionScoreBuilder extends FunctionScoreBuilder {
 	 * @param Coord $coord Center coordinate
 	 * @param int $radius
 	 */
-	public function __construct( SearchConfig $config, $weight, Coord $coord, $radius ) {
+	public function __construct(
+		SearchConfig $config,
+		float $weight,
+		private readonly Coord $coord,
+		private readonly int $radius,
+	) {
 		$weightProfile = $config->get( 'GeoDataRadiusScoreOverrides' );
 		$weightProfile['value'] = self::DEFAULT_WEIGHT;
 		// Overrides will be applied to weight in parent ctor
 		parent::__construct( $config, $weightProfile );
 		$this->weight *= $weight;
-		$this->coord = $coord;
-		$this->radius = $radius;
 	}
 
 	public function append( FunctionScore $functionScore ) {

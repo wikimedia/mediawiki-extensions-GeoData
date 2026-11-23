@@ -21,8 +21,7 @@ use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 
 class QueryGeoSearchElastic extends QueryGeoSearch {
-	/** @var array|null */
-	private $params;
+	private array $params;
 
 	public function __construct(
 		ApiQuery $query,
@@ -46,7 +45,7 @@ class QueryGeoSearchElastic extends QueryGeoSearch {
 		$filter = new BoolQuery();
 		$nestedPropsFilter = new BoolQuery();
 
-		if ( $this->idToExclude ) {
+		if ( $this->idToExclude !== null ) {
 			$filter->addMustNot( new Term( [ '_id' => $this->idToExclude ] ) );
 		}
 		$nestedPropsFilter->addFilter( new Term( [ 'coordinates.globe' => $params['globe'] ] ) );
@@ -210,10 +209,10 @@ class QueryGeoSearchElastic extends QueryGeoSearch {
 					'pageid' => $id,
 					'ns' => $title->getNamespace(),
 					'title' => $title->getPrefixedText(),
-					'lat' => floatval( $coord->lat ),
-					'lon' => floatval( $coord->lon ),
+					'lat' => $coord->lat,
+					'lon' => $coord->lon,
 					'dist' => round( $coord->distance, 1 ),
-					'primary' => boolval( $coord->primary ),
+					'primary' => $coord->primary,
 				];
 
 				foreach ( $params['prop'] as $prop ) {
@@ -276,10 +275,9 @@ class QueryGeoSearchElastic extends QueryGeoSearch {
 		if ( isset( $this->params['maxdim'] ) && $coord->dim > $this->params['maxdim'] ) {
 			return false;
 		}
-		// @phan-suppress-next-line PhanTypeArraySuspiciousNullable $params always set here
 		$primary = $this->params['primary'];
-		if ( ( $primary == 'primary' && !$coord->primary )
-			|| ( $primary == 'secondary' && $coord->primary )
+		if ( ( $primary === 'primary' && !$coord->primary )
+			|| ( $primary === 'secondary' && $coord->primary )
 		) {
 			return false;
 		}

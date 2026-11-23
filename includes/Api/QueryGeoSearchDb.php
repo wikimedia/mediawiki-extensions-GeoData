@@ -38,7 +38,7 @@ class QueryGeoSearchDb extends QueryGeoSearch {
 		$this->addWhereFld( 'gt_globe', $this->coord->globe );
 		$this->addWhere( 'gt_page_id = page_id' );
 		$dbr = $this->getDB();
-		if ( $this->idToExclude ) {
+		if ( $this->idToExclude !== null ) {
 			$this->addWhere( $dbr->expr( 'gt_page_id', '!=', $this->idToExclude ) );
 		}
 		if ( isset( $params['maxdim'] ) ) {

@@ -97,7 +97,7 @@ class QueryCoordinates extends ApiQueryBase {
 		if ( $params['distancefrompoint'] !== null ) {
 			$arr = explode( '|', $params['distancefrompoint'] );
 			$globe = $pageCoord->getGlobeObj();
-			if ( count( $arr ) != 2 || !$globe->coordinatesAreValid( $arr[0], $arr[1] ) ) {
+			if ( count( $arr ) !== 2 || !$globe->coordinatesAreValid( $arr[0], $arr[1] ) ) {
 				$this->dieWithError( 'apierror-geodata-badcoord', 'invalid-coord' );
 			}
 			$fromCoord = new Coord( (float)$arr[0], (float)$arr[1], $globe );

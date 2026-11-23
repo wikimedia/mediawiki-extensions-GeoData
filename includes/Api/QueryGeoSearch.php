@@ -22,24 +22,24 @@ class QueryGeoSearch extends ApiQueryGeneratorBase {
 	private const DEFAULT_RADIUS = 500;
 
 	/**
-	 * @var Coord|null The center of search area
+	 * The center of search area
 	 */
-	protected $coord;
+	protected ?Coord $coord;
 
 	/**
-	 * @var BoundingBox Bounding box to search in
+	 * Bounding box to search in
 	 */
-	protected $bbox;
+	protected ?BoundingBox $bbox = null;
 
 	/**
-	 * @var int Search radius in meter
+	 * Search radius in meter
 	 */
-	protected $radius;
+	protected int $radius;
 
 	/**
-	 * @var int Id of the page to search around, exclude from results
+	 * Id of the page to search around, exclude from results
 	 */
-	protected $idToExclude;
+	protected ?int $idToExclude = null;
 
 	public static function factory(
 		ApiQuery $query,
@@ -79,7 +79,7 @@ class QueryGeoSearch extends ApiQueryGeneratorBase {
 	private function parseBbox( string $bbox, Globe $globe ): BoundingBox {
 		$parts = explode( '|', $bbox );
 		$vals = array_map( floatval( ... ), $parts );
-		if ( count( $parts ) != 4
+		if ( count( $parts ) !== 4
 			// Pass $parts here for extra validation
 			|| !$globe->coordinatesAreValid( $parts[0], $parts[1] )
 			|| !$globe->coordinatesAreValid( $parts[2], $parts[3] )
@@ -107,7 +107,7 @@ class QueryGeoSearch extends ApiQueryGeneratorBase {
 		$this->requireOnlyOneParameter( $params, 'coord', 'page', 'bbox' );
 		if ( isset( $params['coord'] ) ) {
 			$arr = explode( '|', $params['coord'] );
-			if ( count( $arr ) != 2 || !$globe->coordinatesAreValid( $arr[0], $arr[1] ) ) {
+			if ( count( $arr ) !== 2 || !$globe->coordinatesAreValid( $arr[0], $arr[1] ) ) {
 				$this->dieWithError( 'apierror-geodata-badcoord', 'invalid-coord' );
 			}
 			$this->coord = new Coord( floatval( $arr[0] ), floatval( $arr[1] ), $globe );

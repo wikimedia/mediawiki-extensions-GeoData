@@ -12,7 +12,7 @@ use MediaWiki\MediaWikiServices;
  * Trait for geo based features.
  */
 trait CirrusGeoFeature {
-	/** @var int Default radius, in meters */
+	/** Default radius, in meters */
 	private const int DEFAULT_RADIUS = 5000;
 
 	/**

@@ -13,29 +13,27 @@ class Globe {
 	public const MARS = 'mars';
 	public const VENUS = 'venus';
 
-	private string $name;
-
 	/** @var float|null */
 	private $radius;
 
-	/** @var float Defaults to -360 for unknown globes, or to 0 for known globes */
-	private $minLon = -360;
+	/** Defaults to -360 for unknown globes, or to 0 for known globes */
+	private float $minLon = -360;
 
-	/** @var float Defaults to +360 for unknown globes */
-	private $maxLon = 360;
+	/** Defaults to +360 for unknown globes */
+	private float $maxLon = 360;
 
-	/** @var int Sign for values going to the East, either -1 or +1 */
-	private $east = +1;
+	/** Sign for values going to the East, either -1 or +1 */
+	private int $east = +1;
 
 	private bool $known = false;
 
 	/**
 	 * @param string $name Internal globe name
 	 */
-	public function __construct( string $name ) {
+	public function __construct(
+		private readonly string $name,
+	) {
 		global $wgGlobes;
-
-		$this->name = $name;
 
 		$data = $wgGlobes[$name] ?? self::getData()[$name] ?? null;
 		if ( $data !== null ) {
@@ -122,17 +120,15 @@ class Globe {
 
 	/**
 	 * Returns minimum longitude
-	 * @return float
 	 */
-	public function getMinLongitude() {
+	public function getMinLongitude(): float {
 		return $this->minLon;
 	}
 
 	/**
 	 * Returns maximum longitude
-	 * @return float
 	 */
-	public function getMaxLongitude() {
+	public function getMaxLongitude(): float {
 		return $this->maxLon;
 	}
 
@@ -140,7 +136,7 @@ class Globe {
 	 * Returns the sign of East
 	 * @return int
 	 */
-	public function getEastSign() {
+	public function getEastSign(): int {
 		return $this->east;
 	}
 

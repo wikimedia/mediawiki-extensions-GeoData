@@ -15,7 +15,7 @@ use StatusValue;
  */
 class CoordinatesParserFunction {
 	/**
-	 * @var Parser used for processing the current coordinates() call
+	 * Used for processing the current coordinates() call
 	 */
 	private Parser $parser;
 	private ParserOutput $output;
@@ -25,8 +25,7 @@ class CoordinatesParserFunction {
 	/** @var string[] */
 	private array $unnamed = [];
 
-	/** @var Globe */
-	private $globe;
+	private Globe $globe;
 
 	public function __construct(
 		private readonly Config $config,
@@ -106,7 +105,7 @@ class CoordinatesParserFunction {
 			$this->named['primary'] = true;
 		} elseif ( preg_match( '/\S+?:\S*?([ _]+\S+?:\S*?)*/', $value ) ) {
 			$this->named['geohack'] = $value;
-		} elseif ( $value != '' ) {
+		} elseif ( $value !== '' ) {
 			$this->unnamed[] = $value;
 		}
 	}
@@ -282,7 +281,7 @@ class CoordinatesParserFunction {
 		[ $latArr, $lonArr ] = array_chunk( $parts, $count / 2 );
 
 		$lat = $this->parseOneCoord( $latArr, -90, 90, $latSuffixes );
-		if ( $lat === false ) {
+		if ( $lat === null ) {
 			return StatusValue::newFatal( 'geodata-bad-latitude' );
 		}
 
@@ -291,10 +290,10 @@ class CoordinatesParserFunction {
 			$globe->getMaxLongitude(),
 			$lonSuffixes
 		);
-		if ( $lon === false ) {
+		if ( $lon === null ) {
 			return StatusValue::newFatal( 'geodata-bad-longitude' );
 		}
-		return StatusValue::newGood( new Coord( (float)$lat, (float)$lon, $globe ) );
+		return StatusValue::newGood( new Coord( $lat, $lon, $globe ) );
 	}
 
 	/**
@@ -302,9 +301,9 @@ class CoordinatesParserFunction {
 	 * @param float $min
 	 * @param float $max
 	 * @param array<string,int> $suffixes
-	 * @return float|false
+	 * @return float|null
 	 */
-	private function parseOneCoord( $parts, $min, $max, array $suffixes ) {
+	private function parseOneCoord( array $parts, float $min, float $max, array $suffixes ): ?float {
 		$count = count( $parts );
 		$multiplier = 1;
 		$value = 0;
@@ -316,22 +315,22 @@ class CoordinatesParserFunction {
 		$language = $this->getLanguage();
 		for ( $i = 0; $i < $count; $i++ ) {
 			$part = $parts[$i];
-			if ( $i > 0 && $i == $count - 1 ) {
+			if ( $i > 0 && $i === $count - 1 ) {
 				$suffix = self::parseSuffix( $part, $suffixes );
 				if ( $suffix ) {
 					if ( $value < 0 ) {
 						// "-60°S sounds weird, doesn't it?
-						return false;
+						return null;
 					}
 					$value *= $suffix;
 					break;
-				} elseif ( $i == 3 ) {
-					return false;
+				} elseif ( $i === 3 ) {
+					return null;
 				}
 			}
 			// 20° 15.5' 20" is wrong
 			if ( $alreadyFractional && $part ) {
-				return false;
+				return null;
 			}
 			if ( !is_numeric( $part ) ) {
 				$part = $language->parseFormattedNumber( $part );
@@ -340,7 +339,7 @@ class CoordinatesParserFunction {
 			if ( !is_numeric( $part )
 				 || $part < $currentMin
 				 || $part > $currentMax ) {
-				return false;
+				return null;
 			}
 			// Use these limits in the next iteration
 			$currentMin = 0;
@@ -354,7 +353,7 @@ class CoordinatesParserFunction {
 			$value += $max;
 		}
 		if ( $value < $min || $value > $max ) {
-			return false;
+			return null;
 		}
 		return (float)$value;
 	}

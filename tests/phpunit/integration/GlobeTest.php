@@ -16,8 +16,8 @@ class GlobeTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( 'Globes', [ 'fantasy' => [ 'lon' => [ -60 ] ] ] );
 		$globe = new Globe( 'fantasy' );
 		$this->assertTrue( $globe->isKnown() );
-		$this->assertSame( -60, $globe->getMinLongitude() );
-		$this->assertSame( 300, $globe->getMaxLongitude() );
+		$this->assertSame( -60.0, $globe->getMinLongitude() );
+		$this->assertSame( 300.0, $globe->getMaxLongitude() );
 		$this->assertSame( 1, $globe->getEastSign() );
 		$this->assertNull( $globe->getRadius() );
 	}
@@ -26,8 +26,8 @@ class GlobeTest extends MediaWikiIntegrationTestCase {
 		$g = new Globe( Globe::EARTH );
 		$this->assertEquals( Globe::EARTH, $g->getName() );
 		$this->assertTrue( $g->isKnown() );
-		$this->assertEquals( -180, $g->getMinLongitude() );
-		$this->assertEquals( 180, $g->getMaxLongitude() );
+		$this->assertSame( -180.0, $g->getMinLongitude() );
+		$this->assertSame( 180.0, $g->getMaxLongitude() );
 		$this->assertSame( 1, $g->getEastSign() );
 		$this->assertSame( Globe::EARTH_RADIUS, $g->getRadius() );
 		$this->assertTrue( $g->equalsTo( new Globe( Globe::EARTH ) ) );
@@ -38,8 +38,8 @@ class GlobeTest extends MediaWikiIntegrationTestCase {
 		$g = new Globe( Globe::MARS );
 		$this->assertEquals( Globe::MARS, $g->getName() );
 		$this->assertTrue( $g->isKnown() );
-		$this->assertSame( 0, $g->getMinLongitude() );
-		$this->assertEquals( 360, $g->getMaxLongitude() );
+		$this->assertSame( 0.0, $g->getMinLongitude() );
+		$this->assertSame( 360.0, $g->getMaxLongitude() );
 		$this->assertSame( 1, $g->getEastSign() );
 		$this->assertSame( 3389500.0, $g->getRadius() );
 	}
@@ -48,8 +48,8 @@ class GlobeTest extends MediaWikiIntegrationTestCase {
 		$g = new Globe( '(unknown globe)' );
 		$this->assertEquals( '(unknown globe)', $g->getName() );
 		$this->assertFalse( $g->isKnown() );
-		$this->assertEquals( -360, $g->getMinLongitude() );
-		$this->assertEquals( 360, $g->getMaxLongitude() );
+		$this->assertSame( -360.0, $g->getMinLongitude() );
+		$this->assertSame( 360.0, $g->getMaxLongitude() );
 		$this->assertSame( 1, $g->getEastSign() );
 		$this->assertNull( $g->getRadius() );
 	}

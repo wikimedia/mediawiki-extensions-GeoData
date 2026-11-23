@@ -7,12 +7,10 @@ namespace GeoData;
  */
 class BoundingBox {
 
-	private Coord $coord1;
-	private Coord $coord2;
-
-	private function __construct( Coord $topLeft, Coord $bottomRight ) {
-		$this->coord1 = $topLeft;
-		$this->coord2 = $bottomRight;
+	private function __construct(
+		private readonly Coord $topLeft,
+		private readonly Coord $bottomRight,
+	) {
 	}
 
 	/**
@@ -62,26 +60,24 @@ class BoundingBox {
 	 * @return Coord Top left corner of this bounding box
 	 */
 	public function topLeft(): Coord {
-		return $this->coord1;
+		return $this->topLeft;
 	}
 
 	/**
 	 * @return Coord Bottom right corner of this bounding box
 	 */
 	public function bottomRight(): Coord {
-		return $this->coord2;
+		return $this->bottomRight;
 	}
 
 	/**
 	 * Computes a (very approximate) area of this bounding box
-	 *
-	 * @return float
 	 */
-	public function area() {
-		$midLat = ( $this->coord2->lat + $this->coord1->lat ) / 2;
-		$radius = $this->coord1->getGlobeObj()->getRadius();
-		$vert = Math::distance( $this->coord1->lat, 0, $this->coord2->lat, 0, $radius );
-		$horz = Math::distance( $midLat, $this->coord1->lon, $midLat, $this->coord2->lon, $radius );
+	public function area(): float {
+		$midLat = ( $this->bottomRight->lat + $this->topLeft->lat ) / 2;
+		$radius = $this->topLeft->getGlobeObj()->getRadius();
+		$vert = Math::distance( $this->topLeft->lat, 0, $this->bottomRight->lat, 0, $radius );
+		$horz = Math::distance( $midLat, $this->topLeft->lon, $midLat, $this->bottomRight->lon, $radius );
 
 		return $horz * $vert;
 	}
@@ -90,12 +86,12 @@ class BoundingBox {
 	 * Returns center of this bounding box
 	 */
 	public function center(): Coord {
-		$lon = ( $this->coord2->lon + $this->coord1->lon ) / 2.0;
-		if ( $this->coord1->lon > $this->coord2->lon ) {
+		$lon = ( $this->bottomRight->lon + $this->topLeft->lon ) / 2.0;
+		if ( $this->topLeft->lon > $this->bottomRight->lon ) {
 			// Wrap around
 			$lon += ( $lon < 0 ) ? 180 : -180;
 		}
 
-		return new Coord( ( $this->coord1->lat + $this->coord2->lat ) / 2.0, $lon, $this->coord1->globe );
+		return new Coord( ( $this->topLeft->lat + $this->bottomRight->lat ) / 2.0, $lon, $this->topLeft->globe );
 	}
 }
