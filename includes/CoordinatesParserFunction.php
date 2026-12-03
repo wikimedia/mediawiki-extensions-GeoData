@@ -184,7 +184,7 @@ class CoordinatesParserFunction {
 
 		$args = $this->named;
 		$coord->primary = isset( $args['primary'] );
-		if ( !$this->globe->isKnown() ) {
+		if ( !$this->globe->isKnown ) {
 			switch ( $geoDataWarningLevel['unknown globe'] ?? null ) {
 				case 'fail':
 					return StatusValue::newFatal( 'geodata-bad-globe', wfEscapeWikiText( $coord->globe ) );
@@ -287,7 +287,7 @@ class CoordinatesParserFunction {
 	 */
 	private function parseCoordinates( array $parts, Globe $globe ): StatusValue {
 		$latSuffixes = [ 'N' => 1, 'S' => -1 ];
-		$lonSuffixes = [ 'E' => $globe->getEastSign(), 'W' => -$globe->getEastSign() ];
+		$lonSuffixes = [ 'E' => $globe->eastSign, 'W' => -$globe->eastSign ];
 
 		$count = count( $parts );
 		if ( $count < 2 || $count > 8 || ( $count % 2 ) ) {
@@ -301,8 +301,8 @@ class CoordinatesParserFunction {
 		}
 
 		$lon = $this->parseOneCoord( $lonArr,
-			$globe->getMinLongitude(),
-			$globe->getMaxLongitude(),
+			$globe->minLongitude,
+			$globe->maxLongitude,
 			$lonSuffixes
 		);
 		if ( $lon === null ) {

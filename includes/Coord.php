@@ -67,7 +67,7 @@ class Coord implements JsonSerializable {
 		$globe = Globe::EARTH,
 		array $extraFields = [],
 	) {
-		$this->globe = $globe instanceof Globe ? $globe->getName() : $globe;
+		$this->globe = $globe instanceof Globe ? $globe->name : $globe;
 
 		// T447673: Temporary backwards-compatibility with old, now incompatible serializations
 		if ( !is_int( $extraFields['id'] ?? null ) ) {
@@ -164,7 +164,7 @@ class Coord implements JsonSerializable {
 	 */
 	public function distanceTo( Coord $coord ): float {
 		return Math::distance( $this->lat, $this->lon, $coord->lat, $coord->lon,
-			$this->getGlobeObj()->getRadius() );
+			$this->getGlobeObj()->radius );
 	}
 
 	/**

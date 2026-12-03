@@ -127,7 +127,7 @@ trait CirrusGeoFeature {
 		}
 
 		return [
-			[ 'lat' => floatval( $lat ), 'lon' => floatval( $lon ), 'globe' => $globe->getName() ],
+			[ 'lat' => floatval( $lat ), 'lon' => floatval( $lon ), 'globe' => $globe->name ],
 			$radius,
 		];
 	}

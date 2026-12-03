@@ -99,8 +99,8 @@ class QueryGeoSearchDb extends QueryGeoSearch {
 
 	protected function addCoordFilter(): void {
 		$bbox = $this->bbox ?: BoundingBox::newFromRadius( $this->coord, $this->radius );
-		$coord1 = $bbox->topLeft();
-		$coord2 = $bbox->bottomRight();
+		$coord1 = $bbox->topLeft;
+		$coord2 = $bbox->bottomRight;
 		$this->addWhereFld( 'gt_lat_int', $this->intRange( $coord1->lat, $coord2->lat ) );
 		$this->addWhereFld( 'gt_lon_int', $this->intRange( $coord1->lon, $coord2->lon ) );
 

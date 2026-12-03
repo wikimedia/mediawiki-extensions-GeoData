@@ -244,9 +244,9 @@ class CoordTest extends MediaWikiUnitTestCase {
 		for ( $i = 0; $i < 90; $i += 5 ) {
 			$coord = new Coord( $i, $i );
 			$bbox = BoundingBox::newFromRadius( $coord, 5000 );
-			$coord1 = $bbox->topLeft();
-			$coord2 = $bbox->bottomRight();
-			$radius = $coord->getGlobeObj()->getRadius();
+			$coord1 = $bbox->topLeft;
+			$coord2 = $bbox->bottomRight;
+			$radius = $coord->getGlobeObj()->radius;
 			$this->assertEqualsWithDelta( 10000,
 				Math::distance( $coord1->lat, $i, $coord2->lat, $i, $radius ),
 				1, 'Testing latitude' );
@@ -262,7 +262,7 @@ class CoordTest extends MediaWikiUnitTestCase {
 	public function testBoundingBoxesWithGlobes( string $globe, float $expected ) {
 		$coord = new Coord( 0, 0, $globe );
 		$bbox = BoundingBox::newFromRadius( $coord, 5000 );
-		$coord2 = $bbox->bottomRight();
+		$coord2 = $bbox->bottomRight;
 		$this->assertEqualsWithDelta( $expected, $coord2->lat, 0.001 );
 		$this->assertEqualsWithDelta( $expected, $coord2->lon, 0.001 );
 	}

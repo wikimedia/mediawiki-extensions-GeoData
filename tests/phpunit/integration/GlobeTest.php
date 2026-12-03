@@ -15,43 +15,43 @@ class GlobeTest extends MediaWikiIntegrationTestCase {
 	public function testGlobalGlobesConfiguration() {
 		$this->overrideConfigValue( 'Globes', [ 'fantasy' => [ 'lon' => [ -60 ] ] ] );
 		$globe = new Globe( 'fantasy' );
-		$this->assertTrue( $globe->isKnown() );
-		$this->assertSame( -60.0, $globe->getMinLongitude() );
-		$this->assertSame( 300.0, $globe->getMaxLongitude() );
-		$this->assertSame( 1, $globe->getEastSign() );
-		$this->assertNull( $globe->getRadius() );
+		$this->assertTrue( $globe->isKnown );
+		$this->assertSame( -60.0, $globe->minLongitude );
+		$this->assertSame( 300.0, $globe->maxLongitude );
+		$this->assertSame( 1, $globe->eastSign );
+		$this->assertNull( $globe->radius );
 	}
 
 	public function testEarth() {
 		$g = new Globe( Globe::EARTH );
-		$this->assertEquals( Globe::EARTH, $g->getName() );
-		$this->assertTrue( $g->isKnown() );
-		$this->assertSame( -180.0, $g->getMinLongitude() );
-		$this->assertSame( 180.0, $g->getMaxLongitude() );
-		$this->assertSame( 1, $g->getEastSign() );
-		$this->assertSame( Globe::EARTH_RADIUS, $g->getRadius() );
+		$this->assertSame( Globe::EARTH, $g->name );
+		$this->assertTrue( $g->isKnown );
+		$this->assertSame( -180.0, $g->minLongitude );
+		$this->assertSame( 180.0, $g->maxLongitude );
+		$this->assertSame( 1, $g->eastSign );
+		$this->assertSame( Globe::EARTH_RADIUS, $g->radius );
 		$this->assertTrue( $g->equalsTo( new Globe( Globe::EARTH ) ) );
 		$this->assertTrue( $g->equalsTo( Globe::EARTH ) );
 	}
 
 	public function testMars() {
 		$g = new Globe( Globe::MARS );
-		$this->assertEquals( Globe::MARS, $g->getName() );
-		$this->assertTrue( $g->isKnown() );
-		$this->assertSame( 0.0, $g->getMinLongitude() );
-		$this->assertSame( 360.0, $g->getMaxLongitude() );
-		$this->assertSame( 1, $g->getEastSign() );
-		$this->assertSame( 3389500.0, $g->getRadius() );
+		$this->assertSame( Globe::MARS, $g->name );
+		$this->assertTrue( $g->isKnown );
+		$this->assertSame( 0.0, $g->minLongitude );
+		$this->assertSame( 360.0, $g->maxLongitude );
+		$this->assertSame( 1, $g->eastSign );
+		$this->assertSame( 3389500.0, $g->radius );
 	}
 
 	public function testUnknown() {
 		$g = new Globe( '(unknown globe)' );
-		$this->assertEquals( '(unknown globe)', $g->getName() );
-		$this->assertFalse( $g->isKnown() );
-		$this->assertSame( -360.0, $g->getMinLongitude() );
-		$this->assertSame( 360.0, $g->getMaxLongitude() );
-		$this->assertSame( 1, $g->getEastSign() );
-		$this->assertNull( $g->getRadius() );
+		$this->assertSame( '(unknown globe)', $g->name );
+		$this->assertFalse( $g->isKnown );
+		$this->assertSame( -360.0, $g->minLongitude );
+		$this->assertSame( 360.0, $g->maxLongitude );
+		$this->assertSame( 1, $g->eastSign );
+		$this->assertNull( $g->radius );
 	}
 
 	/**

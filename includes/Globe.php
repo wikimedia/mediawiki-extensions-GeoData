@@ -13,35 +13,41 @@ class Globe {
 	public const MARS = 'mars';
 	public const VENUS = 'venus';
 
-	/** @var float|null */
-	private $radius;
+	/** @var float|null The globe's radius or null if it's not known */
+	public readonly ?float $radius;
 
-	/** Defaults to -360 for unknown globes, or to 0 for known globes */
-	private float $minLon = -360;
+	/** Minimum longitude, defaults to -360 for unknown globes or to 0 for known globes */
+	public readonly float $minLongitude;
 
-	/** Defaults to +360 for unknown globes */
-	private float $maxLon = 360;
+	/** Maximum longitude, defaults to +360 for unknown globes */
+	public readonly float $maxLongitude;
 
 	/** Sign for values going to the East, either -1 or +1 */
-	private int $east = +1;
+	public readonly int $eastSign;
 
-	private bool $known = false;
+	/** Whether this globe is registered (and hence, we know its properties) */
+	public readonly bool $isKnown;
 
 	/**
 	 * @param string $name Internal globe name
 	 */
 	public function __construct(
-		private readonly string $name,
+		public readonly string $name,
 	) {
 		global $wgGlobes;
 
 		$data = $wgGlobes[$name] ?? self::getData()[$name] ?? null;
-		if ( $data !== null ) {
-			$this->radius = $data['radius'] ?? null;
-			$this->minLon = $data['lon'][0] ?? 0;
-			$this->maxLon = $data['lon'][1] ?? $this->minLon + 360;
-			$this->east = $data['east'] ?? +1;
-			$this->known = true;
+		$this->isKnown = $data !== null;
+		$this->radius = $data['radius'] ?? null;
+		$this->eastSign = $data['east'] ?? +1;
+
+		if ( !$this->isKnown ) {
+			// Outer limits for any imaginable range between [-360,0] and [0,+360]
+			$this->minLongitude = -360;
+			$this->maxLongitude = 360;
+		} else {
+			$this->minLongitude = $data['lon'][0] ?? 0;
+			$this->maxLongitude = $data['lon'][1] ?? $this->minLongitude + 360;
 		}
 	}
 
@@ -104,50 +110,6 @@ class Globe {
 	}
 
 	/**
-	 * Globe internal name
-	 */
-	public function getName(): string {
-		return $this->name;
-	}
-
-	/**
-	 * Returns globe radius or null if it's not known
-	 * @return float|null
-	 */
-	public function getRadius() {
-		return $this->radius;
-	}
-
-	/**
-	 * Returns minimum longitude
-	 */
-	public function getMinLongitude(): float {
-		return $this->minLon;
-	}
-
-	/**
-	 * Returns maximum longitude
-	 */
-	public function getMaxLongitude(): float {
-		return $this->maxLon;
-	}
-
-	/**
-	 * Returns the sign of East
-	 * @return int
-	 */
-	public function getEastSign(): int {
-		return $this->east;
-	}
-
-	/**
-	 * Returns whether this globe is registered (and hence, we know its properties)
-	 */
-	public function isKnown(): bool {
-		return $this->known;
-	}
-
-	/**
 	 * Compares this globe to another
 	 *
 	 * @param Globe|string $other
@@ -169,7 +131,7 @@ class Globe {
 		$lat = (float)$lat;
 		$lon = (float)$lon;
 
-		return $lon >= $this->minLon && $lon <= $this->maxLon
+		return $lon >= $this->minLongitude && $lon <= $this->maxLongitude
 			&& abs( $lat ) <= 90;
 	}
 }

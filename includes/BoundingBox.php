@@ -7,9 +7,13 @@ namespace GeoData;
  */
 class BoundingBox {
 
+	/**
+	 * @param Coord $topLeft Top left corner of this bounding box
+	 * @param Coord $bottomRight Bottom right corner of this bounding box
+	 */
 	private function __construct(
-		private readonly Coord $topLeft,
-		private readonly Coord $bottomRight,
+		public readonly Coord $topLeft,
+		public readonly Coord $bottomRight,
 	) {
 	}
 
@@ -40,10 +44,10 @@ class BoundingBox {
 		}
 
 		$globe = $coord->getGlobeObj();
-		$r2lat = rad2deg( $radius / $globe->getRadius() );
+		$r2lat = rad2deg( $radius / $globe->radius );
 		// @todo: doesn't work around poles, should we care?
 		if ( abs( $coord->lat ) < 89.9 ) {
-			$r2lon = rad2deg( $radius / cos( deg2rad( $coord->lat ) ) / $globe->getRadius() );
+			$r2lon = rad2deg( $radius / cos( deg2rad( $coord->lat ) ) / $globe->radius );
 		} else {
 			$r2lon = 0.1;
 		}
@@ -52,22 +56,8 @@ class BoundingBox {
 		$lat2 = $coord->lat + $r2lat;
 		$lon2 = $coord->lon + $r2lon;
 		Math::wrapAround( $lat1, $lat2, -90, 90 );
-		Math::wrapAround( $lon1, $lon2, $globe->getMinLongitude(), $globe->getMaxLongitude() );
+		Math::wrapAround( $lon1, $lon2, $globe->minLongitude, $globe->maxLongitude );
 		return self::newFromNumbers( $lat1, $lon1, $lat2, $lon2, $globe );
-	}
-
-	/**
-	 * @return Coord Top left corner of this bounding box
-	 */
-	public function topLeft(): Coord {
-		return $this->topLeft;
-	}
-
-	/**
-	 * @return Coord Bottom right corner of this bounding box
-	 */
-	public function bottomRight(): Coord {
-		return $this->bottomRight;
 	}
 
 	/**
@@ -75,7 +65,7 @@ class BoundingBox {
 	 */
 	public function area(): float {
 		$midLat = ( $this->bottomRight->lat + $this->topLeft->lat ) / 2;
-		$radius = $this->topLeft->getGlobeObj()->getRadius();
+		$radius = $this->topLeft->getGlobeObj()->radius;
 		$vert = Math::distance( $this->topLeft->lat, 0, $this->bottomRight->lat, 0, $radius );
 		$horz = Math::distance( $midLat, $this->topLeft->lon, $midLat, $this->bottomRight->lon, $radius );
 

@@ -18,8 +18,8 @@ class BoundingBoxTest extends MediaWikiUnitTestCase {
 		$coord1 = new Coord( 1.1, 1.2 );
 		$coord2 = new Coord( 2.1, 2.2 );
 		$bbox = BoundingBox::newFromPoints( $coord1, $coord2 );
-		$this->assertEquals( $coord1, $bbox->topLeft() );
-		$this->assertEquals( $coord2, $bbox->bottomRight() );
+		$this->assertEquals( $coord1, $bbox->topLeft );
+		$this->assertEquals( $coord2, $bbox->bottomRight );
 	}
 
 	/**

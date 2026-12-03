@@ -59,8 +59,8 @@ class MathTest extends MediaWikiUnitTestCase {
 	public function testRectWrapAround( float $lon ) {
 		$coord = new Coord( 20, $lon );
 		$bbox = BoundingBox::newFromRadius( $coord, 10000 );
-		$coord1 = $bbox->topLeft();
-		$coord2 = $bbox->bottomRight();
+		$coord1 = $bbox->topLeft;
+		$coord2 = $bbox->bottomRight;
 		$this->assertGreaterThan( $coord2->lon, $coord1->lon );
 		$this->assertGreaterThanOrEqual( -180, $coord1->lon );
 		$this->assertLessThanOrEqual( 180, $coord2->lon );

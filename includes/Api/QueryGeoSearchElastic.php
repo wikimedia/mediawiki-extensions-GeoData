@@ -62,8 +62,8 @@ class QueryGeoSearchElastic extends QueryGeoSearch {
 		}
 
 		if ( $this->bbox ) {
-			$coord1 = $this->bbox->topLeft();
-			$coord2 = $this->bbox->bottomRight();
+			$coord1 = $this->bbox->topLeft;
+			$coord2 = $this->bbox->bottomRight;
 			$distanceFilter = new GeoBoundingBox( 'coordinates.coord', [
 					[ 'lat' => $coord1->lat, 'lon' => $coord1->lon ],
 					[ 'lat' => $coord2->lat, 'lon' => $coord2->lon ],
