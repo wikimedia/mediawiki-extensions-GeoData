@@ -69,6 +69,11 @@ class Coord implements JsonSerializable {
 	) {
 		$this->globe = $globe instanceof Globe ? $globe->getName() : $globe;
 
+		// T447673: Temporary backwards-compatibility with old, now incompatible serializations
+		if ( !is_int( $extraFields['id'] ?? null ) ) {
+			unset( $extraFields['id'] );
+		}
+
 		foreach ( $extraFields as $key => $value ) {
 			if ( isset( self::FIELD_MAPPING[$key] ) ) {
 				$this->$key = $value;
