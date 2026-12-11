@@ -1,9 +1,31 @@
 {
 	"@metadata": {
 		"authors": [
-			"Fierodelveneto"
+			"Fierodelveneto",
+			"Vajotwo"
 		]
 	},
+	"geodata-desc": "Xonta funsion par memorizxar e recuparar łe coordinade jeogràfeghe",
+	"geodata-bad-input": "A ła funsion <nowiki>{{#coordinates:}}</nowiki> ghe xe stà pasà argomenti mìa vàłidi",
+	"geodata-bad-latitude": "<nowiki>{{#coordinates:}}</nowiki>: łatitudine mìa vàłida",
+	"geodata-bad-longitude": "<nowiki>{{#coordinates:}}</nowiki>: łonjitudine mìa vàłida",
+	"geodata-bad-type": "<nowiki>{{#coordinates:}}</nowiki>: tipo \"$1\" mìa riconossùo",
+	"geodata-bad-globe": "<nowiki>{{#coordinates:}}</nowiki>: corpo cełeste \"$1\" mìa riconossùo",
+	"geodata-bad-region": "<nowiki>{{#coordinates:}}</nowiki>: formato del còdaze de rejon mìa vàłido",
+	"geodata-multiple-primary": "<nowiki>{{#coordinates:}}</nowiki>: no se pol aver pì de un tag primario par pàjina",
+	"geodata-limit-exceeded": "El łìmite de $1 {{PLURAL:$1|tag}} <nowiki>{{#coordinates:}}</nowiki> par pàjina el xe stà superà",
 	"geodata-broken-tags-category": "Pàjine co paramatri coordinae in formato scoreto",
-	"geodata-unknown-type-category": "Pàjine co na sorte de coordinae desconoseste"
+	"geodata-broken-tags-category-desc": "Ła pàjina ła ga un tag <code><nowiki>{{#coordinates:}}</nowiki></code> małformà.",
+	"geodata-unknown-type-category": "Pàjine co na sorte de coordinae desconoseste",
+	"geodata-unknown-type-category-desc": "Ła pàjina ła dòpara un vałor sconossùo del paràmetro <code>type</code> par łe coordinade.",
+	"geodata-unknown-globe-category": "Pàjine co vałor del corpo cełeste sconossùo",
+	"geodata-unknown-globe-category-desc": "Ła pàjina ła dòpara un vałor sconossùo del paràmetro <code>globe</code> par łe coordinade.",
+	"geodata-unknown-region-category": "Pàjine co vałor de rejon mìa vàłido",
+	"geodata-unknown-region-category-desc": "Ła pàjina ła dòpara un vałor mìa vàłido del paràmetro <code>region</code> par łe coordinade.",
+	"geodata-api-help-coordinates-format": "Formato: łatitudine e łonjitudine separàe da ła bara verticałe (<kbd>|</kbd>).",
+	"geodata-search-feature-invalid-coordinates": "No xe stà posìbiłe ełaborar łe coordinade jeogràfeghe '$2' fornìe a '$1'.",
+	"geodata-search-feature-invalid-distance": "No xe stà posìbiłe ełaborar ła distansa jeogràfega '$2' fornìa a '$1'.",
+	"geodata-search-feature-unknown-title": "El tìtoło '$2' fornìo a '$1' no'l esiste.",
+	"geodata-search-feature-title-no-coordinates": "El tìtoło '$2' fornìo a '$1' no'l ga nissuna coordinada.",
+	"geodata-search-timeout": "El tenpo màsimo de riserca de GeoData el xe stà superà. I xe disponìbiłi soło rixultati parsiałi."
 }
