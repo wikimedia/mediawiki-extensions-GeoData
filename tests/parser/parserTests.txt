@@ -1,0 +1,43 @@
+!! options
+version=2
+parsoid-compatible=wt2html,wt2wt,html2wt
+!! end
+
+!! test
+Two primaries
+!! options
+cat
+!! wikitext
+{{#coordinates:10|20|primary}}
+{{#coordinates:11|21|primary}}
+!! metadata
+cat=Pages_with_malformed_coordinate_tags sort=
+!! html/php
+<p><span class="error">{{#coordinates:}}: cannot have more than one primary tag per page</span>
+</p>
+!! html/parsoid
+<span data-mw='{"parts":[{"template":{"target":{"wt":"#coordinates:10","function":"coordinates"},"params":{"1":{"wt":"20"},"2":{"wt":"primary"}},"i":0}}]}' typeof="mw:Transclusion"></span>
+<span data-mw='{"parts":[{"template":{"target":{"wt":"#coordinates:11","function":"coordinates"},"params":{"1":{"wt":"21"},"2":{"wt":"primary"}},"i":0}}]}' typeof="mw:Transclusion"></span>
+!! end
+
+!! test
+Exceed limit
+!! config
+wgMaxCoordinatesPerPage=2
+!! options
+cat
+!! wikitext
+{{#coordinates:10|20|primary}}
+{{#coordinates:11|21}}
+{{#coordinates:12|22}}
+!! metadata
+cat=Pages_with_malformed_coordinate_tags sort=
+!! html/php
+<p><br />
+<span class="error">The limit of 2 {{#coordinates:}} tags per page has been exceeded</span>
+</p>
+!! html/parsoid
+<span data-mw='{"parts":[{"template":{"target":{"wt":"#coordinates:10","function":"coordinates"},"params":{"1":{"wt":"20"},"2":{"wt":"primary"}},"i":0}}]}' typeof="mw:Transclusion"></span>
+<span data-mw='{"parts":[{"template":{"target":{"wt":"#coordinates:11","function":"coordinates"},"params":{"1":{"wt":"21"}},"i":0}}]}' typeof="mw:Transclusion"></span>
+<span data-mw='{"parts":[{"template":{"target":{"wt":"#coordinates:12","function":"coordinates"},"params":{"1":{"wt":"22"}},"i":0}}]}' typeof="mw:Transclusion"></span>
+!! end

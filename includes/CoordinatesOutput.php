@@ -18,6 +18,8 @@ class CoordinatesOutput implements JsonSerializable {
 	 * Visible for testing only.
 	 */
 	public const GEO_DATA_COORDS_OUTPUT = 'GeoDataCoordsOutput';
+	public const GEO_DATA_COORDS_OUTPUT_PRIMARY = self::GEO_DATA_COORDS_OUTPUT . 'Primary';
+	public const GEO_DATA_COORDS_OUTPUT_SECONDARY = self::GEO_DATA_COORDS_OUTPUT . 'Secondary';
 
 	public bool $limitExceeded = false;
 	private ?Coord $primary = null;

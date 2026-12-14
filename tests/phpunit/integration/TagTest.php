@@ -27,8 +27,13 @@ class TagTest extends MediaWikiIntegrationTestCase {
 	}
 
 	private function assertParse( string $input, ?Coord $expected ): void {
-		$p = $this->getServiceContainer()->getParserFactory()->getInstance();
 		$opt = ParserOptions::newFromAnon();
+		if ( $opt->getUseParsoid() ) {
+			$p = $this->getServiceContainer()->getParsoidParserFactory()->create();
+		} else {
+			$p = $this->getServiceContainer()->getParserFactory()->getInstance();
+		}
+
 		$title = Title::makeTitle( NS_MAIN, __METHOD__ );
 		$title->setContentModel( CONTENT_MODEL_WIKITEXT );
 		$out = $p->parse( $input, $title, $opt );

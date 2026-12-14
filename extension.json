@@ -159,5 +159,18 @@
 			"description": "Allows to use the \"debug=1\" parameter in \"list=geosearch\" API queries. Currently only has an effect when $wgGeoDataBackend is set to \"elastic\"."
 		}
 	},
+	"ParsoidModules": [
+		{
+			"name": "GeoData",
+			"domProcessors": [
+				{
+					"class": "GeoData\\ParsoidDOMProcessor",
+					"services": [
+						"MainConfig"
+					]
+				}
+			]
+		}
+	],
 	"manifest_version": 2
 }

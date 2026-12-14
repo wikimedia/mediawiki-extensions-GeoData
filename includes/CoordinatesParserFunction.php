@@ -53,7 +53,8 @@ class CoordinatesParserFunction {
 			$coord = $status->value;
 			$status = $this->applyTagArgs( $coord );
 			if ( $status->isGood() ) {
-				$status = $this->applyCoord( $coord );
+				$status = $parser->getOptions()->getUseParsoid() ?
+					$this->applyCoordToParsoid( $coord ) : $this->applyCoord( $coord );
 				if ( $status->isGood() ) {
 					return '';
 				}
@@ -141,6 +142,20 @@ class CoordinatesParserFunction {
 			$geoData->addSecondary( $coord );
 		}
 		$geoData->setToParserOutput( $this->output );
+		return StatusValue::newGood();
+	}
+
+	private function applyCoordToParsoid( Coord $coord ): StatusValue {
+		$key = $coord->primary ?
+			CoordinatesOutput::GEO_DATA_COORDS_OUTPUT_PRIMARY :
+			CoordinatesOutput::GEO_DATA_COORDS_OUTPUT_SECONDARY;
+		$coordJson = $coord->jsonSerialize();
+		$hash = substr( sha1( json_encode( $coordJson ) ), -8 );
+		$this->output->appendExtensionData( $key, $hash );
+		$this->output->setExtensionData(
+			CoordinatesOutput::GEO_DATA_COORDS_OUTPUT . "-$hash",
+			$coordJson
+		);
 		return StatusValue::newGood();
 	}
 
