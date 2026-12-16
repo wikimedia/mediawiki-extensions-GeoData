@@ -1,0 +1,16 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"geodata-broken-tags-category-desc": "ورقے وچ خراب <code><nowiki>{{#coordinates:}}</nowiki></code> ٹیگ ہے۔",
+	"geodata-unknown-type-category-desc": "ورقہ کوآرڈینیٹاں کیتے <code>type</code> پیرامیٹر دی نامعلوم قیمت ورتیندے۔",
+	"geodata-unknown-globe-category-desc": "ورقہ کوآرڈینیٹاں کیتے <code>globe</code> پیرامیٹر دی نامعلوم قیمت ورتیندے۔",
+	"geodata-unknown-region-category-desc": "ورقہ کوآرڈینیٹاں کیتے <code>region</code> پیرامیٹر دی غلط قیمت ورتیندے۔",
+	"geodata-search-feature-invalid-coordinates": "'$1' کوں ݙتے ڳئے جغرافیائی کوآرڈینیٹ '$2' سمجھ کائنی آئے۔",
+	"geodata-search-feature-invalid-distance": "'$1' کوں ݙتا ڳیا جغرافیائی فاصلہ '$2' سمجھ کائنی آیا۔",
+	"geodata-search-feature-unknown-title": "'$1' کوں ݙتی ڳئی سرخی '$2' موجود کائنی۔",
+	"geodata-search-feature-title-no-coordinates": "'$1' کوں ݙتی ڳئی سرخی '$2' دے کوئی کوآرڈینیٹ کائنی۔",
+	"geodata-search-timeout": "GeoData ڳول دا ویلا مک ڳیا۔ صرف جزوی نتیجے دستیاب ہن۔"
+}
